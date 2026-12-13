@@ -1,13 +1,32 @@
 import datetime
 import unittest
 
-from nepali.datetime import nepalidate, nepalidatetime, nepalitime
+from nepali.datetime import NepaliDateTimeFormatter, nepalidate, nepalidatetime, nepalitime
 from nepali.datetime.utils import to_nepalidate, to_nepalidatetime
 from nepali.exceptions import InvalidNepaliDateTimeObjectException
 from nepali.timezone import NepaliTimeZone
 
 
 class TestNepaliDateTime(unittest.TestCase):
+    def test_formatter_with_gregorian_datetime(self):
+        gregorian = datetime.datetime(2025, 7, 18, 20, 47, 45, tzinfo=datetime.timezone.utc)
+        format_string = "%Y-%m-%d %H:%M:%S"
+        self.assertEqual(
+            NepaliDateTimeFormatter(gregorian).get_str(format_string),
+            "2082-04-03 02:32:45",
+        )
+        self.assertEqual(
+            NepaliDateTimeFormatter(gregorian, devanagari=True).get_str(format_string),
+            "२०८२-०४-०३ ०२:३२:४५",
+        )
+
+    def test_formatter_with_gregorian_date(self):
+        gregorian = datetime.date(2025, 7, 19)
+        self.assertEqual(
+            NepaliDateTimeFormatter(gregorian).get_str("%Y-%m-%d %H:%M:%S"),
+            "2082-04-03 00:00:00",
+        )
+
     #
     # nepalidate
 
