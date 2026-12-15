@@ -1,14 +1,9 @@
-import datetime as pythonDateTime
-
 from nepali import number
-from nepali.exceptions import (
-    InvalidDateFormatException,
-    InvalidNepaliDateTimeObjectException,
-)
+from nepali.exceptions import InvalidDateFormatException
 
-from ._datetime import nepalidate, nepalidatetime
 from ._nepalimonth import nepalimonth
 from ._nepaliweek import nepaliweek
+from .utils import to_nepalidatetime
 
 
 class NepaliDateTimeFormatter:
@@ -42,19 +37,7 @@ class NepaliDateTimeFormatter:
 
     def __init__(self, datetime_object, devanagari=False):
         # TODO: Change variable npDateTime into snake case: `np_date_time`
-        if isinstance(datetime_object, nepalidatetime):
-            self.npDateTime = datetime_object
-        elif isinstance(datetime_object, nepalidate):
-            self.npDateTime = datetime_object.to_nepalidatetime()
-        elif isinstance(datetime_object, pythonDateTime.date):
-            self.npDateTime = nepalidatetime.from_date(datetime_object)
-        elif isinstance(datetime_object, pythonDateTime.datetime):
-            self.npDateTime = nepalidatetime.from_datetime(datetime_object)
-        else:
-            raise InvalidNepaliDateTimeObjectException(
-                "Argument must be instance of nepalidate or nepalidatetime or datetime.datetime or datetime.date"
-            )
-
+        self.npDateTime = to_nepalidatetime(datetime_object)
         self.devanagari = devanagari
 
     def __str__(self):
