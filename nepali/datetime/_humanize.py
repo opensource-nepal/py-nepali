@@ -1,4 +1,5 @@
 from nepali import number
+from nepali.date_converter import converter
 from nepali.timezone import now
 
 from .utils import to_nepalidatetime
@@ -34,6 +35,9 @@ class HumanizeDateTime:
         # seconds after from now to datetime_obj
         self.seconds = 0
 
+        # completed nepali months between now and datetime_obj
+        self.months = 0
+
     def __calc_seconds(self):
         """calculates total seconds from now"""
         current_date_time = now()
@@ -48,7 +52,23 @@ class HumanizeDateTime:
             self.seconds *= -1
             self.interval_tense = self.__future_text
 
+        self.months = self.__calc_months(to_nepalidatetime(current_date_time))
+
         return self.seconds
+
+    def __calc_months(self, current_date_time):
+        """calculates completed nepali months from now"""
+        start, end = sorted((current_date_time, self.datetime_obj))
+        months = (end.year - start.year) * 12 + end.month - start.month
+
+        start_day = start.day
+        if not converter.check_nepali_date(end.year, end.month, end.day + 1):
+            # the last day completes the month, even if start_day doesn't exist in it
+            start_day = min(start_day, end.day)
+
+        if (end.day, end.time()) < (start_day, start.time()):
+            months -= 1
+        return months
 
     def to_str(self):
         """returns humanize string"""
@@ -89,14 +109,14 @@ class HumanizeDateTime:
             interval_value = self.seconds // 86400
             interval_text = self.__day_text
 
-        elif self.seconds < 31622400:
+        elif self.months < 12:
             # month
-            interval_value = self.seconds // 2764800
+            interval_value = self.months
             interval_text = self.__month_text
 
         else:
             # year
-            interval_value = self.seconds // 31622400
+            interval_value = self.months // 12
             interval_text = self.__year_text
 
         interval_value = number.english_to_nepali(interval_value)

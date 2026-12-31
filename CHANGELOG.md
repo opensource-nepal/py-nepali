@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Add support for Python 3.14
+- Fix `nepalihumanize` showing too few months and years
 
 ## v1.2.0
 
