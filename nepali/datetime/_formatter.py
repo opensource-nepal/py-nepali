@@ -250,7 +250,7 @@ class NepaliDateTimeFormatter:
         """
         if not self.devanagari:
             ampm = "AM"
-            if self.npDateTime.hour > 12:
+            if self.npDateTime.hour >= 12:
                 ampm = "PM"
             return str(ampm)
 

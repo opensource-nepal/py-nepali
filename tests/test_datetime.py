@@ -246,6 +246,21 @@ class TestNepaliDateTime(unittest.TestCase):
             "शुक्र शुक्रबार ५ २८ साउन साउन ०४ ५१ २०५१ ०५ ०५ शुभप्रभात २८ २३",
         )
 
+    def test_nepalidatetime_english_noon_and_midnight(self):
+        fmt = "%Y-%m-%d %I:%M %p"
+        for hour, minute, expected in (
+            (0, 0, "12:00 AM"),
+            (11, 59, "11:59 AM"),
+            (12, 0, "12:00 PM"),
+            (12, 59, "12:59 PM"),
+            (13, 0, "01:00 PM"),
+        ):
+            with self.subTest(hour=hour, minute=minute):
+                value = nepalidatetime(2078, 1, 12, hour, minute)
+                text = value.strftime_en(fmt)
+                self.assertEqual(text, f"2078-01-12 {expected}")
+                self.assertEqual(nepalidatetime.strptime(text, fmt), value)
+
     def test_nepalidatetime_strptime(self):
         nepalidatetime_obj = nepalidatetime.strptime(
             "2078-01-12 13:12", format="%Y-%m-%d %H:%M"
