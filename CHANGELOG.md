@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fix English `%p` formatting for the noon hour so 12:00 through 12:59 use PM.
 - Add support for Python 3.14
 
 ## v1.2.0
